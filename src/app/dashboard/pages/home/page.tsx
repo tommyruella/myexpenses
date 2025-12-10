@@ -17,7 +17,7 @@ interface Spesa {
   tipo: "USCITA" | "ENTRATA";
 }
 
-const CATEGORIES = ["HANGOUT","CLOTH", "FOOD", "TRANSPORT", "TRAVEL", "OTHERS"];
+const CATEGORIES = ["HANGOUT","CLOTH", "FOOD", "TRANSPORT", "TRAVEL", "OTHERS", "HEALTH & FITNESS", "EARNINGS"];
 
 export default function Home() {
 

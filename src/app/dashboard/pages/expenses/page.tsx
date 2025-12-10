@@ -13,7 +13,7 @@ import PieChart from "../../components/Charts/PieChart";
 import "../../components/FloatingMenu/floatingmenu.css";
 import "./expensespage.css"; 
 
-const CATEGORIES = ["HANGOUT", "CLOTH", "FOOD", "TRANSPORT", "TRAVEL", "EARNINGS", "OTHERS"];
+const CATEGORIES = ["HANGOUT", "CLOTH", "FOOD", "TRANSPORT", "TRAVEL", "EARNINGS", "OTHERS", "HEALTH & FITNESS", "TECH"];
 
 function getPieData(spese: Spesa[]) {
   const uscitaTotale = spese.reduce(
