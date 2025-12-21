@@ -29,14 +29,11 @@ select:focus {
 
 .main-container {
   width: 100vw;
-  transform: translateX(-1.5%)
 }
 
 .expenses-page {
     padding-top: 40px !important;
     padding: 80px;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
     box-sizing: border-box;
 }
 
@@ -65,11 +62,11 @@ select:focus {
   grid-template-columns: 1fr 1fr 1fr 1fr;  
   border-bottom: 1px solid var(--line-color);
   align-items: center;
-  padding: 14px 0;
+  padding: 12px 0;
 }
 
 .expenses-list-page .expense-item-page .expense-desc {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -77,20 +74,20 @@ select:focus {
 }
 
 .expenses-list-page .expense-item-page .expense-cat {
-  font-size: 14px;
+  font-size: 16px;
   text-align: center;
   color: var(--secondary);  
 }
 
 .expenses-list-page .expense-item-page .expense-amount {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--main-color);
   text-align: center; 
 }
 
 .expenses-list-page .expense-item-page .expense-date {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 300;
   color: var(--secondary);
   text-align: right; 
@@ -110,38 +107,36 @@ select:focus {
 }
 
 .charts-grid {
-    margin-top: 20px;
-    display: flex;
-    gap: 30px;
-    justify-content: space-between;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
     box-sizing: border-box;
-}
-
-.charts-grid .trend-block {
-  display: flex;
-  flex-direction: flex-start;
-  min-width: 40vw;
-}
-
-.piecharts-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 300
-    0px;
-    justify-content: space-between;
-    box-sizing: border-box;
-}
-
-.charts-grid .pie-charts-block {
-    min-width: 40vw;
-    margin-bottom: 100px;
+    width: 100%;
 }
 
 .trend-block {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: max-content;
+  width: 100%;
+  min-width: 300px;
+}
+
+.pie-charts-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.piecharts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin-top: 14px;
 }
 
 @media (max-width: 900px) {
@@ -149,51 +144,67 @@ select:focus {
   .charts-grid {
       display: flex;
       flex-direction: column;
-      gap: 30px;
-      align-items: start;
+      gap: 40px;
+      align-items: stretch;
+  }
+
+  .trend-block {
+    width: 100%;
+    max-width: none;
   }
 
   .pie-charts-block {
-    min-width: 100vw;
-}
+    width: 100%;
+  }
+
+  .piecharts-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
 }
 
 @media (max-width: 390px) {
 
   .expenses-page {
-    padding: 40px !important;
-    grid-template-columns: 1fr;
+    padding-top: 20px !important;
+    padding: 40px;
+    transform: translateX(-15);
   }
 
     .charts-grid {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        align-items: center;
+        gap: 40px;
     }
 
     .trend-block {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      width: 80vw;
+      width: 100%;
     }
 
     .pie-charts-block {
         display: flex;
         flex-direction: column;
-        align-items: left;
-        width: 80vw;
-        margin-top: 10px;
+        align-items: flex-start;
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 20px;
     }
 
+    .piecharts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        width: 100%;
+    }
     .filters-bar {
         display: flex;
         flex-direction: row;
     }
 
     .expenses-block {
-        width: unset;
+        width: 310px;
     }
 
     .expenses-pagination-arrows {
@@ -206,30 +217,28 @@ select:focus {
 
     .expenses-list-page {
         display: grid;
+    .expenses-list-page {
+        display: grid;
         margin: 0px;
         padding: 0px;
-        min-width: 300px;
-    }
-
+    }expense-item-page {
     .expense-item-page {
         display: grid;
-        max-width: 300px;
         box-sizing: border-box;
         grid-template-columns: 1fr 1fr 1fr 1fr;  
         border-bottom: 1px solid var(--line-color);
         align-items: center;
     }
-
     .expense-item-page .expense-desc {
-    font-size: 12px;
+    font-size: 14px;
     }
 
     .expense-item-page .expense-cat {
-        font-size: 12px; 
+        font-size: 14px; 
     }
 
     .expense-item-page .expense-amount {
-        font-size: 12px;   
+        font-size: 14px;   
     }
 
     .expense-item-page .expense-date {
@@ -237,6 +246,5 @@ select:focus {
         text-align: right; 
     }
 }
-
-
+    }}
 

@@ -13,7 +13,7 @@ import PieChart from "../../components/Charts/PieChart";
 import "../../components/FloatingMenu/floatingmenu.css";
 import "./expensespage.css"; 
 
-const CATEGORIES = ["HANGOUT",  "CLOTH", "FOOD", "TRANSPORT", "TRAVEL", "EARNINGS", "OTHERS", "HEALTH & FITNESS", "TECH"];
+const CATEGORIES = ["HANGOUT", "CLOTH", "FOOD", "TRANSPORT", "TRAVEL", "EARNINGS", "OTHERS", "HEALTH & FITNESS", "TECH"];
 
 function getPieData(spese: Spesa[]) {
   const uscitaTotale = spese.reduce(
@@ -118,43 +118,37 @@ function SpesePageInner() {
   return (
     <>
       <Navbar />
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100vw" }}>
-      <div className="main-container">
-        <div className="expenses-page">
-          <div className="expenses-block">
-              <div className="title-label">
-                in details
-              </div>
-            <FiltersBar
-              search={search}
-              setSearch={setSearch}
-              filterCat={filterCat}
-              setFilterCat={setFilterCat}
-              filterType={filterType}
-              setFilterType={setFilterType}
-              categories={CATEGORIES}
-            />
-            <ExpensesList spese={sortedSpese} onExpenseClick={setSelectedExpense} />
-          </div>
-          <div className="charts-grid">
-            <div className="trend-block">
-              <div className="title-label">trend</div>
-              <MonthlyTrendChart data={monthlyTrend} />
+      <div className="expenses-page">
+        <div className="expenses-block">
+            <div className="title-label">
+              in details
             </div>
-            <div className="pie-charts-block">
-              <div className="title-label">pie charts</div>
-              <div className="piecharts-grid" style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: 12,
-              }}>
-                {getPieData(spese).map(({ cat, percent }) => (
-                  <PieChart key={cat} percent={percent} label={cat} />
-                ))}
-              </div>
+          <FiltersBar
+            search={search}
+            setSearch={setSearch}
+            filterCat={filterCat}
+            setFilterCat={setFilterCat}
+            filterType={filterType}
+            setFilterType={setFilterType}
+            categories={CATEGORIES}
+          />
+          <ExpensesList spese={sortedSpese} onExpenseClick={setSelectedExpense} />
+        </div>
+        <div className="charts-grid">
+          <div className="trend-block">
+            <div className="title-label">trend</div>
+            <MonthlyTrendChart data={monthlyTrend} />
+          </div>
+          <div className="pie-charts-block">
+            <div className="title-label">pie charts</div>
+            <div className="piecharts-grid">
+              {getPieData(spese).map(({ cat, percent }) => (
+                <PieChart key={cat} percent={percent} label={cat} />
+              ))}
             </div>
           </div>
         </div>
+      </div>
 
         <AddExpenseModal
           open={modalOpen && !selectedExpense}
@@ -203,9 +197,7 @@ function SpesePageInner() {
 
         {/* FloatingMenu sempre in fondo alla pagina, sopra ogni overlay/modal */}
         
-      </div>
-        <FloatingMenu onAddClick={() => setModalOpen(true)} />
-      </div>
+      <FloatingMenu onAddClick={() => setModalOpen(true)} />
     </>
   );
 }

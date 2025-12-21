@@ -14,7 +14,7 @@ interface PieChartProps {
 
 const clamp = (v: number, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 
-const PieChart: React.FC<PieChartProps> = ({ percent, label, size = 72, thickness = 7, color = '#181818', bgColor = '#ececec', animate = true }) => {
+const PieChart: React.FC<PieChartProps> = ({ percent, label, size = 90, thickness = 4, color = '#181818', bgColor = '#ececec', animate = true }) => {
   const value = clamp(percent, 0, 100);
   const r = 24; // radius in SVG coordinate space
   const c = 2 * Math.PI * r;

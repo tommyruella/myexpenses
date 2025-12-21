@@ -6,6 +6,17 @@
   --safe-area-inset-left: env(safe-area-inset-left);
 }
 
+/* Hide scrollbar on mobile */
+@media (max-width: 768px) {
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar, body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Assicura che la status bar sia bianca su iOS */
 @supports (-webkit-touch-callout: none) {
   /* iOS Safari */
