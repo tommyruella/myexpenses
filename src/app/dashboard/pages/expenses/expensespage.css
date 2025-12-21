@@ -46,7 +46,7 @@ select:focus {
 .title-label {
     font-size: 52px;
     letter-spacing: -2px;
-    font-weight: var(--font-weight);
+    font-weight: 600;
     color: var(--main-color);
     margin-bottom: 10px;
 }

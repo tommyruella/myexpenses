@@ -2,7 +2,7 @@
 
 .floatingmenu-container {
   position: fixed;
-  z-index: 300;
+  z-index: 1100; /* sopra overlay e contenuti */
   bottom: 40px;
   width: auto;
   height: auto;

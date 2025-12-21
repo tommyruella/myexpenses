@@ -275,8 +275,8 @@ export default function Home() {
           loading={loading}
           categories={CATEGORIES}
         />
-        <FloatingMenu onAddClick={() => setModalOpen(true)} />
       </div>
+      <FloatingMenu onAddClick={() => setModalOpen(true)} />
     </>
   );
 }
